@@ -5,14 +5,14 @@ OpenBLAS / PLASMA / NoFlush（Tune_SSRFB）をすべて `~/Library` 配下にソ
 ビルドする（**sudo 不要**）。マシンごとに1回だけ実行する。
 
 Python の計測・チューニングコードは別リポジトリ
-[`plasma-perf`](https://github.com/t21cs019/plasma-perf) が持つ。両者は
-**submodule ではなく、隣り合わせに clone** して使う（`plasma-perf` の
+[`plasma-bench`](https://github.com/t21cs019/plasma-bench) が持つ。両者は
+**submodule ではなく、隣り合わせに clone** して使う（`plasma-bench` の
 `run_campaign.sh` が `../plasma-workspace/setup/config.sh` を自動で読み込む）。
 
 ```
 ~/Workspace/
 ├── plasma-workspace/   ← このリポジトリ（ネイティブライブラリのビルド）
-└── plasma-perf/        ← 計測・チューニング・可視化（Python）
+└── plasma-bench/        ← 計測・チューニング・可視化（Python）
 ```
 
 ## セットアップ（マシンごとに1回）
@@ -48,12 +48,12 @@ bash setup/check.sh
 > （gcc/gfortran/make/cmake/git/wget/python3）は各自 `module load` 等で用意する。
 > `python3` は PLASMA のビルドに必要。
 
-## 計測・チューニング（plasma-perf を隣に clone）
+## 計測・チューニング（plasma-bench を隣に clone）
 
 ```bash
 cd ..
-git clone https://github.com/t21cs019/plasma-perf.git
-cd plasma-perf
+git clone https://github.com/t21cs019/plasma-bench.git
+cd plasma-bench
 
 # 計測だけなら追加インストール不要（標準ライブラリで動く）
 # チューニング/可視化を使う場合のみ（uv）:
@@ -64,13 +64,13 @@ scripts/run_campaign.sh -- python -m plasma_perf bench tileqr --size 4096 --tria
 scripts/run_campaign.sh -- python -m plasma_perf bench ssrfb --trials 5
 ```
 
-詳細は plasma-perf の README を参照。
+詳細は plasma-bench の README を参照。
 
 ## SSRFB カーネル計測ツール（NoFlush）
 
 `tune_ssrfb/` に NoFlush のソースを**同梱**している（外部リポジトリの clone はしない）。
 `install_noflush.sh` がここからビルドする。**MAT_SIZE（行列サイズ）と N_IT（反復回数）は
-実行時引数で指定できる**（`plasma-perf` の bench ラッパーからも指定可能）:
+実行時引数で指定できる**（`plasma-bench` の bench ラッパーからも指定可能）:
 
 ```
 NoFlush [NB] [IB] [MAT_SIZE=4096] [N_IT=50]

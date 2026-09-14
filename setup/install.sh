@@ -12,7 +12,7 @@
 #   2. PLASMA（system の python3 / cmake / gfortran / git が必要）
 #   3. NoFlush（Tune_SSRFB）
 #
-# Python の計測・チューニング環境は計測リポジトリ plasma-perf 側で用意する
+# Python の計測・チューニング環境は計測リポジトリ plasma-bench 側で用意する
 # （このスクリプトの最後に案内する）。
 # =============================================================================
 set -euo pipefail
@@ -61,9 +61,9 @@ echo ""
 echo " ビルドの確認:"
 echo "   bash setup/check.sh"
 echo ""
-echo " 計測・チューニング（別リポジトリ plasma-perf を隣に clone）:"
-echo "   git clone https://github.com/t21cs019/plasma-perf.git"
-echo "   cd plasma-perf"
+echo " 計測・チューニング（別リポジトリ plasma-bench を隣に clone）:"
+echo "   git clone https://github.com/t21cs019/plasma-bench.git"
+echo "   cd plasma-bench"
 echo "   # 計測だけなら追加インストール不要（標準ライブラリで動く）"
 echo "   # チューニング/可視化を使う場合（uv）: bash scripts/setup_python.sh"
 echo "   scripts/run_campaign.sh -- python -m plasma_perf bench tileqr --trials 5"
