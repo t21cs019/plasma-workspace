@@ -14,6 +14,12 @@ export PLASMA_INSTALL="${PLASMA_LIBS}/plasma"
 export PLASMA_TEST="${PLASMA_INSTALL}/bin/plasmatest"        # tileqr（フルQR）
 export NOFLUSH_PATH="${PLASMA_LIBS}/Tune_SSRFB/NoFlush"      # ssrfb（カーネル単体）
 
+# --- 実行時ライブラリパス ------------------------------------------------------
+# plasmatest / NoFlush が libplasma.so / libopenblas.so を解決するのに必要。
+# install_plasma.sh は ~/.bashrc にも追記するが、非対話シェル（tmux の bash -c 等）
+# では .bashrc が読まれないため、config.sh を source した時点で必ず通るようにする。
+export LD_LIBRARY_PATH="${OPENBLAS_INSTALL}/lib:${PLASMA_INSTALL}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
 # --- ビルド設定 ---------------------------------------------------------------
 export NUM_MAKE_JOBS=$(nproc)   # 並列ビルド数（自動検出）
 
