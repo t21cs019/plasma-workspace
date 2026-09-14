@@ -48,7 +48,8 @@ sudo apt-get install -y \
     pkg-config \
     python3 \
     python3-venv \
-    numactl
+    numactl \
+    tmux
 
 echo "[OK] ビルドツールチェーンを導入しました。"
 
