@@ -57,11 +57,19 @@ fi
 echo "[2/3] CMake でビルドしています..."
 mkdir -p build && cd build
 
+# PLASMA の CMakeLists.txt は BLA_PREFER_PKGCONFIG=ON なので、システムに blas.pc が
+# あると -DBLAS_LIBRARIES を無視して /usr/lib64 の BLAS/LAPACKE をリンクする（不老で発生）。
+# pkg-config を止めて、CBLAS/LAPACKE まで OpenBLAS を明示する。
+# CMAKE_INSTALL_LIBDIR=lib は lib64 に入る環境（AOBA・不老）でも lib にそろえるため。
 cmake .. \
     -DCMAKE_INSTALL_PREFIX="${PLASMA_INSTALL}" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON \
     -DBLAS_LIBRARIES="${OPENBLAS_INSTALL}/lib/libopenblas.so" \
     -DLAPACK_LIBRARIES="${OPENBLAS_INSTALL}/lib/libopenblas.so" \
+    -DCBLAS_LIBRARIES="${OPENBLAS_INSTALL}/lib/libopenblas.so" \
+    -DLAPACKE_LIBRARIES="${OPENBLAS_INSTALL}/lib/libopenblas.so" \
     -DCBLAS_INCLUDE_DIRS="${OPENBLAS_INSTALL}/include" \
     -DLAPACKE_INCLUDE_DIRS="${OPENBLAS_INSTALL}/include"
 
